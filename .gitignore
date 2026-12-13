@@ -1,0 +1,26 @@
+# Ambiente virtuale
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Django
+*.sqlite3
+*.log
+/media/
+/staticfiles/
+
+# Segreti
+.env
+.env.*
+!.env.example
+local_settings.py
+
+# Editor e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
