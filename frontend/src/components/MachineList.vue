@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { getAll } from '../api.js'
+import PageLayout from './PageLayout.vue'
+
 
 const machines = ref([])
 const departments = ref([])
@@ -32,23 +34,28 @@ onMounted(() => {
 </script>
 
 <template>
-  <h1>Machines</h1>
+  <PageLayout title="Machines" :loading="loading" :error="error">
+    <template #controls>
+      <label>
+        <input type="checkbox" v-model="onlyActive" />
+        Active Only
+      </label>
+    </template>
 
-  <p v-if="loading">Loading...</p>
-  <p v-else-if="error">
-    {{ error }}. <a href="/api-auth/login/?next=/">Log in</a>
-  </p>
-  <div v-else>
-    <label><input type="checkbox" v-model="onlyActive" />Active Only</label>
+    <template #head>
+      <th>Serial Number</th>
+      <th>Department</th>
+      <th>Installation Date</th>
+      <th>Status</th>
+    </template>
 
-    <table>
-      <tr><th>Serial number</th><th>Department</th><th>Installation date</th><th>Status</th></tr>
-      <tr v-for="machine in visibleMachines" :key="machine.id">
-        <td>{{ machine.serial_number }}</td>
-        <td>{{ departmentName(machine.department) }}</td>
-        <td>{{ machine.installation_date }}</td>
-        <td>{{ machine.active ? 'Active' : 'Stopped' }}</td>
-      </tr>
-    </table>
-  </div>
+    <tr v-for="machine in visibleMachines" :key="machine.id">
+      <td>{{ machine.serial_number }}</td>
+      <td>{{ departmentName(machine.department) }}</td>
+      <td>{{ machine.installation_date }}</td>
+      <td>{{ machine.active ? 'Active' : 'Stopped' }}</td>
+    </tr>
+
+  </PageLayout>
+
 </template>

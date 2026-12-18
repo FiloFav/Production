@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { getAll } from '../api.js'
+import PageLayout from './PageLayout.vue'
+
 
 const batches = ref([])
 const machines = ref([])
@@ -35,21 +37,21 @@ onMounted(() => {
 
 
 <template>
-    <h1>Batches</h1>
-    <p v-if="loading">Loading...</p>
-    <p v-else-if="error">{{ error }}. <a href="/api-auth/login/?next=/">Log in</a></p>
-    <div v-else>
-        <table>
-            <tr><th>Machine</th><th>Part</th><th>Quantity</th><th>Start Date</th><th>End Date</th></tr>
-            <tr v-for="batch in batches" :key="batch.id">
-                <td>{{ serialNumber(batch.machine) }}</td>
-                <td>{{ parCode(batch.part) }}</td>
-                <td>{{ batch.quantity }}</td>
-                <td>{{ batch.start_date }}</td>
-                <td>{{ batch.end_date || 'In progress' }}</td>
-            </tr>
-        </table>
-    </div>
+  <PageLayout title="Batches" :loading="loading" :error="error">
+    <template #head>
+      <th>Machine</th>
+      <th>Part</th>
+      <th>Quantity</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+    </template>
+
+    <tr v-for="batch in batches" :key="batch.id">
+      <td>{{ serialNumber(batch.machine) }}</td>
+      <td>{{ parCode(batch.part) }}</td>
+      <td>{{ batch.quantity_produced }}</td>
+      <td>{{ batch.start }}</td>
+      <td>{{ batch.end || 'In progress' }}</td>
+    </tr>
+  </PageLayout>
 </template>
-
-

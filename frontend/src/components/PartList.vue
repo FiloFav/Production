@@ -1,6 +1,8 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { getAll } from '../api.js'
+import PageLayout from './PageLayout.vue'
+
 
 const parts = ref([])
 const loading = ref(true)
@@ -21,17 +23,16 @@ onMounted(() => {
 </script>
 
 <template>
-    <h1>Parts</h1>
-    <p v-if="loading">Loading...</p>
-    <p v-else-if="error">{{ error }}. <a href="/api-auth/login/?next=/">Log in</a></p>
-    <div v-else>
-        <table>
-            <tr><th>Code</th><th>Description</th><th>Weight (g)</th></tr>
-            <tr v-for="part in parts" :key="part.id">
-                <td>{{ part.code }}</td>
-                <td>{{ part.description }}</td>
-                <td>{{ part.weight }}</td>
-            </tr>
-        </table>
-    </div>
+  <PageLayout title="Parts" :loading="loading" :error="error">
+    <template #head>
+      <th>Code</th>
+      <th>Description</th>
+      <th>Weight (g)</th>
+    </template>
+    <tr v-for="part in parts" :key="part.id">
+      <td>{{ part.code }}</td>
+      <td>{{ part.description }}</td>
+      <td>{{ part.weight }}</td>
+    </tr>
+  </PageLayout>
 </template>
