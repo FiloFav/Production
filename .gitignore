@@ -24,3 +24,7 @@ local_settings.py
 .idea/
 .DS_Store
 Thumbs.db
+
+# Altri file
+note.txt
+query.py
